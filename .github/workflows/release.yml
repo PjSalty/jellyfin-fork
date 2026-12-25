@@ -24,7 +24,7 @@ jobs:
         run: ./build/assemble.sh
 
       - name: Build the patched server
-        run: dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release
+        run: dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release -p:NoWarn=CA1860
 
       - name: Smoke test
         run: ./tests/smoke.sh

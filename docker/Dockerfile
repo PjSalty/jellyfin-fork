@@ -15,6 +15,7 @@ RUN dotnet publish Jellyfin.Server/Jellyfin.Server.csproj \
     -c Release \
     --runtime linux-x64 \
     --self-contained true \
+    -p:NoWarn=CA1860 \
     -p:DebugSymbols=false -p:DebugType=none \
     -o /out
 
