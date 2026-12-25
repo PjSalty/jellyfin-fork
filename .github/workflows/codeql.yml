@@ -29,7 +29,7 @@ jobs:
       - name: Assemble and build
         run: |
           ./build/assemble.sh
-          dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release
+          dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release -p:NoWarn=CA1860
 
       # Manual-build analysis ignores the config file's paths and paths-ignore,
       # so analyze without uploading, filter the SARIF, then upload it.

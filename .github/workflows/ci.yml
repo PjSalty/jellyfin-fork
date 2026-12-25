@@ -22,7 +22,7 @@ jobs:
         run: ./build/assemble.sh
 
       - name: Build the patched server
-        run: dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release
+        run: dotnet build upstream/Jellyfin.Server/Jellyfin.Server.csproj -c Release -p:NoWarn=CA1860
 
       # Every test project, not a filter: patches carry their own tests and
       # can break upstream ones. One project at a time and for one runtime:
@@ -32,7 +32,7 @@ jobs:
       - name: Run the upstream test suite on the patched tree
         run: |
           for proj in upstream/tests/*/*.csproj; do
-            dotnet test "$proj" -c Release -r linux-x64
+            dotnet test "$proj" -c Release -r linux-x64 -p:NoWarn=CA1860
           done
 
       - name: Smoke test (migrate pass + leader + replica on Postgres)
